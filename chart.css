@@ -1,0 +1,15 @@
+.chart-wrapper.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* فول صفحه */
+  z-index: 1000;
+  border-radius: 0;
+}
+
+.tradingview-widget-container, 
+.tradingview-widget-container iframe {
+  width: 100% !important;
+  height: 100% !important;
+}

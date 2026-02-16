@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>Auth System</title>
+<style>
+body{
+    margin:0;
+    font-family:tahoma;
+    background: linear-gradient(135deg,#eaf3ff,#ffffff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:350px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+    position:relative;
+    overflow:hidden;
+}
+
+h2{
+    text-align:center;
+    color:#0d6efd;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#0d6efd;
+    outline:none;
+    box-shadow:0 0 8px rgba(13,110,253,0.3);
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#0d6efd;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0b5ed7;
+}
+
+.switch{
+    text-align:center;
+    margin-top:15px;
+    cursor:pointer;
+    color:#0d6efd;
+    font-size:14px;
+}
+
+.form{
+    transition:0.5s;
+}
+
+.hidden{
+    opacity:0;
+    transform:translateX(50px);
+    position:absolute;
+    width:85%;
+}
+
+.show{
+    opacity:1;
+    transform:translateX(0);
+    position:relative;
+}
+
+.message{
+    text-align:center;
+    margin-top:10px;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Login Form -->
+    <div id="loginForm" class="form show">
+        <h2>login</h2>
+        <input type="email" id="loginEmail" placeholder="email">
+        <input type="password" id="loginPassword" placeholder="password">
+        <button onclick="login()">login</button>
+        <div class="switch" onclick="switchToSignup()">dont have an account?</div>
+        <div id="loginMessage" class="message"></div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signupForm" class="form hidden">
+        <h2>registration</h2>
+        <input type="email" id="signupEmail" placeholder="email">
+        <input type="text" id="signupPhone" placeholder="phone number">
+        <input type="password" id="signupPassword" placeholder="password">
+        <input type="password" id="signupConfirm" placeholder="confrim password">
+        <button onclick="signup()">sign up</button>
+        <div class="switch" onclick="switchToLogin()">do you have an account? login</div>
+        <div id="signupMessage" class="message"></div>
+    </div>
+
+</div>
+
+<script>
+function switchToSignup(){
+    document.getElementById("loginForm").classList.remove("show");
+    document.getElementById("loginForm").classList.add("hidden");
+
+    document.getElementById("signupForm").classList.remove("hidden");
+    document.getElementById("signupForm").classList.add("show");
+}
+
+function switchToLogin(){
+    document.getElementById("signupForm").classList.remove("show");
+    document.getElementById("signupForm").classList.add("hidden");
+
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("loginForm").classList.add("show");
+}
+
+function signup(){
+    let email = document.getElementById("signupEmail").value;
+    let phone = document.getElementById("signupPhone").value;
+    let password = document.getElementById("signupPassword").value;
+    let confirm = document.getElementById("signupConfirm").value;
+
+    if(password !== confirm){
+        document.getElementById("signupMessage").innerText = "password do not match!";
+        document.getElementById("signupMessage").style.color = "red";
+        return;
+    }
+
+    localStorage.setItem("email", email);
+    localStorage.setItem("phone", phone);
+    localStorage.setItem("password", password);
+
+    document.getElementById("signupMessage").innerText = "Registration was successful!";
+    document.getElementById("signupMessage").style.color = "green";
+
+    setTimeout(switchToLogin, 1000);
+}
+
+function login(){
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+    let savedEmail = localStorage.getItem("email");
+    let savedPassword = localStorage.getItem("password");
+
+ if(email === savedEmail && password === savedPassword){
+    window.location.href = "charts.html";
+}
+     else {
+        document.getElementById("loginMessage").innerText = " invalid email or number!";
+        document.getElementById("loginMessage").style.color = "red";
+    }
+}
+</script>
+
+
+</body>
+</html>
